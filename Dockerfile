@@ -1,12 +1,12 @@
 # Dev / Makefile: Go toolchain (bind-mount repo at /code). Release build continues below.
-FROM golang:1.26-bookworm AS dev
+FROM golang:1.27-bookworm AS dev
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /code
 ENV GOTOOLCHAIN=local GOMODCACHE=/go/pkg/mod
 
 # Compile release binary (pinned Go version for reproducible builds)
-FROM golang:1.26-bookworm AS builder
+FROM golang:1.27-bookworm AS builder
 
 ARG BUILD_DATE=unknown
 ARG BUILD_VERSION=unknown
